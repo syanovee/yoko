@@ -567,7 +567,7 @@ func cachedIcon(_ u: URL) -> NSImage? {
 // Loads in the background as soon as a coin shows up, so the picture is ready before the window opens.
 var iconLoading: Set<URL> = []
 func prefetchIcon(_ u: URL) {
-    guard u.scheme?.hasPrefix("http") == true, cachedIcon(u) == nil, !iconLoading.contains(u) else { return }
+    guard u.scheme == "https", cachedIcon(u) == nil, !iconLoading.contains(u) else { return }
     iconLoading.insert(u)
     Task { @MainActor in
         var req = URLRequest(url: u, cachePolicy: .returnCacheDataElseLoad, timeoutInterval: 15)
@@ -1099,7 +1099,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         a.window.initialFirstResponder = f
         guard a.runModal() == .alertFirstButtonReturn else { return false }
         let v = f.stringValue.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: "@", with: "")
-        let ok = !v.isEmpty && v.allSatisfy { $0.isLetter || $0.isNumber || $0 == "_" || $0 == "." || $0 == "-" }
+        let ok = !v.isEmpty && v.count <= 40 && v.allSatisfy { $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "_" || $0 == "." || $0 == "-") }
         if ok { UserDefaults.standard.set(v, forKey: "handle") }
         return ok
     }
@@ -1195,7 +1195,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             askedHandle = true
             if !askHandle() { store.needsLogin = true; return }
         }
-        webView.load(URLRequest(url: URL(string: "https://fomo.family/profile/\(handle)")!))
+        guard let pu = URL(string: "https://fomo.family/profile/\(handle)") else { store.needsLogin = true; return }
+        webView.load(URLRequest(url: pu))
         DispatchQueue.main.asyncAfter(deadline: .now() + 40) { [weak self] in
             guard let self = self else { return }
             if self.lastData < self.lastLoad && self.holdings.isEmpty {
@@ -1270,6 +1271,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         perf.measure("msg." + message.name) { handleMessage(message) }
     }
     func handleMessage(_ message: WKScriptMessage) {
+        let origin = message.frameInfo.securityOrigin
+        guard origin.protocol == "https", origin.host == "fomo.family" || origin.host.hasSuffix(".fomo.family") else { return }
         guard let text = message.body as? String,
               let data = text.data(using: .utf8),
               let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return }
@@ -1743,7 +1746,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         wv.customUserAgent = safariUA
         wv.navigationDelegate = self
         wv.uiDelegate = self
-        wv.load(URLRequest(url: URL(string: handle.isEmpty ? "https://fomo.family" : "https://fomo.family/profile/\(handle)")!))
+        wv.load(URLRequest(url: (handle.isEmpty ? nil : URL(string: "https://fomo.family/profile/\(handle)")) ?? URL(string: "https://fomo.family")!))
         let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1100, height: 780),
                          styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
         w.title = "yoko · log in to fomo (close this window when done)"

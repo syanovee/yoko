@@ -76,10 +76,17 @@ yoko opens fomo.family in a hidden web view on your mac, the same way your brows
 
 - **read-only.** there is no trading, transfer, wallet or key code anywhere in it
 - **your login stays on your mac.** it lives in the app's own web storage, like a browser tab, and yoko never sends it anywhere
-- **no server, no analytics, no tracking.** besides the fomo page itself, yoko only talks to coin image hosts and `api.hyperliquid.xyz` (public perp prices)
+- **no server, no analytics, no tracking.** besides the fomo page itself, yoko only talks to coin image hosts and `api.hyperliquid.xyz` (public Hyperliquid data for your perps)
 - **one file.** all the code is in `main.swift`, read it before you build
 
 not sure? paste this repo into Claude or ChatGPT and ask if it's safe.
+
+## stay safe
+
+- the only official yoko is this repo: `github.com/syanovee/yoko`
+- there is no app to download, no .dmg, no token, no airdrop. anyone offering one is not me
+- I will never DM you a "fixed version", a link to sign, or ask for your seed phrase or keys
+- always build from source with `install.sh`, and read the diff before you pull updates
 
 ## notes
 
