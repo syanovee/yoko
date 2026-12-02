@@ -46,7 +46,7 @@ blue when you're up, raspberry when you're down, black and white when nothing ha
 
 > **heads up:** yoko is my personal side project, not made by fomo. it's read-only and never trades, but it does use your fomo login. read `main.swift` before you build, and use it at your own risk.
 
-you need macOS 13 or newer and Apple's command line tools.
+you need macOS 13 or newer, Apple's command line tools and a fomo account. no account yet? [get one with my link](https://fomo.family/r/syanovee)
 
 the safest way is your own fork:
 
@@ -101,7 +101,6 @@ not sure? paste this repo into Claude or ChatGPT and ask if it's safe.
 ## notes
 
 - unofficial, not affiliated with fomo. if fomo changes its site, yoko may need a fix
-- no fomo account yet? [join with my link](https://fomo.family/r/syanovee)
 - made by [sya](https://x.com/syanovee)
 
 ## license
