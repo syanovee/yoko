@@ -12,7 +12,8 @@ AGENT="$HOME/Library/LaunchAgents/com.syanovee.yoko.plist"
 launchctl bootout gui/$(id -u) "$AGENT" 2>/dev/null || true
 pkill -x Yoko 2>/dev/null || true
 rm -rf "$APP"
-mkdir -p "$APP/Contents/MacOS" "$HOME/Library/LaunchAgents"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$HOME/Library/LaunchAgents"
+[ -f "$SRC/yoko.icns" ] && cp "$SRC/yoko.icns" "$APP/Contents/Resources/yoko.icns"
 swiftc -O "$SRC/main.swift" -o "$APP/Contents/MacOS/Yoko" -framework Cocoa -framework WebKit -framework SwiftUI
 cat > "$APP/Contents/Info.plist" <<'PL'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -21,6 +22,7 @@ cat > "$APP/Contents/Info.plist" <<'PL'
 <key>CFBundleIdentifier</key><string>com.syanovee.yoko</string>
 <key>CFBundleName</key><string>yoko</string>
 <key>CFBundleExecutable</key><string>Yoko</string>
+<key>CFBundleIconFile</key><string>yoko</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>1.0</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>

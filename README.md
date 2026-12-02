@@ -44,14 +44,24 @@ blue when you're up, raspberry when you're down, black and white when nothing ha
 
 ## install
 
+> **heads up:** yoko is my personal side project, not made by fomo. it's read-only and never trades, but it does use your fomo login. read `main.swift` before you build, and use it at your own risk.
+
 you need macOS 13 or newer and Apple's command line tools.
+
+the safest way is your own fork:
+
+1. hit **Fork** at the top of this page. now you have your own copy that only you control, I can't change it
+2. read `main.swift` in your fork (or paste it into Claude or ChatGPT and ask if it's safe)
+3. build from your fork:
 
 ```bash
 xcode-select --install        # once, skip if you already have it
-git clone https://github.com/syanovee/yoko
+git clone https://github.com/<your-github-name>/yoko
 cd yoko
 bash install.sh
 ```
+
+my updates never reach your fork unless you sync them yourself, so you only run code you've read.
 
 `install.sh` builds yoko from `main.swift` on your own mac, puts the app into `~/.yoko` and makes it start when you log in. nothing is downloaded, there is no prebuilt binary in this repo.
 
